@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     setupFiles: "./vitest.setup.ts",
     environment: "happy-dom",
+    // Reuses the happy-dom environment per worker while keeping per-file isolation (about 2x faster)
+    pool: "vmThreads",
     coverage: {
       provider: "v8",
       include: ["src/**/*.{js,ts,tsx}"],
