@@ -67,7 +67,7 @@ const generateTitledExpressions = (words: string[] | undefined): string[] => {
       break;
     }
     const w = words[i];
-    str += " " + toTitle(w);
+    str += ` ${toTitle(w)}`;
     result.push(str);
   }
 
@@ -119,7 +119,7 @@ const createSlashWord = (wordList: string[] | undefined): string[] | null => {
     return null;
   }
   if (wordList[1] === "/" && wordList.length >= 3) {
-    const slashWord = wordList[0] + "/" + wordList[2];
+    const slashWord = `${wordList[0]}/${wordList[2]}`;
     return [slashWord, slashWord.toLowerCase()];
   }
   return null;
@@ -159,8 +159,8 @@ const divideIntoTwoWords = (str: string): string[] => {
   for (let i = 2; i <= str.length - 2; i++) {
     const former = str.slice(0, i);
     const latter = str.slice(i);
-    result.push(former + " " + latter);
-    result.push(former + "-" + latter);
+    result.push(`${former} ${latter}`);
+    result.push(`${former}-${latter}`);
   }
   return result;
 };
@@ -337,12 +337,12 @@ const parseFirstWord = (sourceStr: string, ignoreLowerCase: boolean): string[] =
       // Add a prefix
       const first = arr[0];
       if (isHyphenLikeCharacter(sourceStr, first.length)) {
-        wordList.push(first + "-");
+        wordList.push(`${first}-`);
       }
       // Add a postfix
       const last = arr[arr.length - 1];
       if (isHyphenLikeCharacter(sourceStr, sourceStr.length - last.length - 1)) {
-        wordList.push("-" + last);
+        wordList.push(`-${last}`);
       }
     }
   }

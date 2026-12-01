@@ -11,7 +11,7 @@ type Props = {
 
 export const Overlay: React.FC<Props> = (props) => {
   if (!props.active) {
-    return <></>;
+    return null;
   }
   return (
     <div

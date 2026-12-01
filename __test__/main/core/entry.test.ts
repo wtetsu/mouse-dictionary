@@ -16,16 +16,16 @@ test("should detect and generate Japanese text", () => {
   };
   const generators = {
     ja: (text: string) => {
-      return text + "(ja)";
+      return `${text}(ja)`;
     },
     en: (text: string) => {
-      return text + "(en)";
+      return `${text}(en)`;
     },
     zh: (text: string) => {
-      return text + "(zh)";
+      return `${text}(zh)`;
     },
     default: (text: string) => {
-      return text + "(default)";
+      return `${text}(default)`;
     },
   };
 

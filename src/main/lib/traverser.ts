@@ -204,7 +204,7 @@ const concatenateFollowingText = (text: string, followingText: string, isEnglish
   if (followingText.startsWith("-")) {
     return text + followingText;
   }
-  return text + " " + followingText;
+  return `${text} ${followingText}`;
 };
 
 const createWordSegmenter = (lang: string): Intl.Segmenter | null => {

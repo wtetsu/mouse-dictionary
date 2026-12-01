@@ -36,8 +36,8 @@ export const Tips: React.FC<TipsProps> = (props) => {
   return (
     <div style={{ ...props.style }}>
       <ul style={INNER_STYLE}>
-        {tips.map((e, i) => (
-          <li style={LI_STYLE} key={i}>
+        {tips.map((e) => (
+          <li style={LI_STYLE} key={e.href}>
             <ExternalLink href={e.href} icon={true} style={LINK_STYLE}>
               <img src="img/hint.png" width="16" height="16" style={{ position: "relative", top: 3, marginRight: 3 }} />
               {e.text}

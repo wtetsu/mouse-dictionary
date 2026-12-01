@@ -111,7 +111,6 @@ export const ReplaceRuleEditor: React.FC<Props> = (props) => {
             <input
               type="text"
               name={`replaceRule.search.${i}`}
-              key={`replaceRule.search.${i}`}
               value={r.search}
               style={{ width: 230 }}
               onChange={(e) =>
@@ -125,7 +124,6 @@ export const ReplaceRuleEditor: React.FC<Props> = (props) => {
             <input
               type="text"
               name={`replaceRule.replace.${i}`}
-              key={`replaceRule.replace.${i}`}
               value={r.replace}
               style={{ width: 370, ...(risks.length >= 1 ? WARNING_INPUT_STYLE : {}) }}
               onChange={(e) =>

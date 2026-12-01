@@ -1,45 +1,13 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
-  "files": {
-    "includes": ["src/**", "__test__/**", "tools/**", "*.json", "*.ts"]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineEnding": "lf",
-    "lineWidth": 120
-  },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["src/**", "__test__/**", "tools/**", "*.json", "*.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
   "linter": {
-    "enabled": true,
     "rules": {
-      "style": {
-        "useTemplate": "off"
-      },
-      "correctness": {
-        "useExhaustiveDependencies": "off",
-        "useHookAtTopLevel": "off"
-      },
-      "a11y": {
-        "noLabelWithoutControl": "off",
-        "useKeyWithClickEvents": "off",
-        "useAltText": "off",
-        "useValidAnchor": "off",
-        "noAutofocus": "off",
-        "noStaticElementInteractions": "off"
-      },
-      "suspicious": {
-        "noExplicitAny": "off",
-        "noArrayIndexKey": "off"
-      },
-      "complexity": {
-        "noUselessFragments": "off"
-      }
+      "a11y": "off",
+      "suspicious": { "noExplicitAny": "off" },
+      "correctness": { "useExhaustiveDependencies": "off" }
     }
   }
 }

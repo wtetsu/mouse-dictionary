@@ -41,7 +41,7 @@ const main = (sourcePath: string, outZipPath: string) => {
   }));
   fs.writeFileSync(outZipPath, makeZip(entries));
 
-  const size = fs.statSync(outZipPath).size / 1_024.0 + " KB";
+  const size = `${fs.statSync(outZipPath).size / 1_024.0} KB`;
   console.log(`${outZipPath}: ${size}`);
 };
 

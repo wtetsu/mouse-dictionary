@@ -131,7 +131,7 @@ const initialize = (userSettings: ParsedSettings, storedPosition: Position): voi
   area.dialog.id = DIALOG_ID;
   dom.applyStyles(area.dialog, userSettings.hiddenDialogStyles);
 
-  if (useShadowDom(userSettings)) {
+  if (shouldUseShadowDom(userSettings)) {
     const shadowHost = createShadowRoot(area.dialog);
     document.body.appendChild(shadowHost);
   } else {
@@ -230,7 +230,7 @@ const getInitialPosition = (type: InitialPosition, dialogWidth: number): { left?
   return position;
 };
 
-const useShadowDom = (settings: ParsedSettings): boolean => {
+const shouldUseShadowDom = (settings: ParsedSettings): boolean => {
   if (settings?.domType === "light") {
     return false;
   }

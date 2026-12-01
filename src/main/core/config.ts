@@ -71,7 +71,7 @@ const parseJson = (json: string) => {
     result = JSON.parse(json);
   } catch (e) {
     result = null;
-    console.error("Failed to parse json:" + json);
+    console.error(`Failed to parse json:${json}`);
     console.error(e);
   }
   return result;

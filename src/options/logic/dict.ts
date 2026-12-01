@@ -107,7 +107,7 @@ const createDictParser = (format: DictionaryFileFormat) => {
     case "JSON":
       return new JsonDictParser();
   }
-  throw new Error("Unknown File Format: " + format);
+  throw new Error(`Unknown File Format: ${format}`);
 };
 
 export const registerDefaultDict = async (fnProgress: ProgressCallback): Promise<number> => {

@@ -78,11 +78,11 @@ const joinWords = (words: string[]): string => {
     if (w === "-") {
       if (newWords.length === 0) {
         const nextWord = words[i + 1];
-        newWords.push("-" + nextWord);
+        newWords.push(`-${nextWord}`);
       } else {
         const prevWord = newWords.at(-1);
         const nextWord = words[i + 1];
-        newWords[newWords.length - 1] = prevWord + "-" + nextWord;
+        newWords[newWords.length - 1] = `${prevWord}-${nextWord}`;
       }
       i += 2;
     } else {
