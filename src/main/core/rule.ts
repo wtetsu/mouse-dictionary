@@ -74,24 +74,21 @@ const readAndLoadRuleFiles = async (ruleFile: string): Promise<RuleData> => {
 
 const registerRuleData = (ruleData: RuleData): void => {
   // Each register function accepts the type of its own field
-  const processes: { field: keyof RuleData; register: (data: any) => unknown }[] = [
-    { field: "letters", register: registerLetters },
-    { field: "noun", register: registerNoun },
-    { field: "phrase", register: registerPhrase },
-    { field: "pronoun", register: registerPronoun },
-    { field: "spelling", register: registerSpelling },
-    { field: "trailing", register: registerTrailing },
-    { field: "verb", register: registerVerb },
-    { field: "ja", register: registerJa },
-  ];
-
-  for (let i = 0; i < processes.length; i++) {
-    const proc = processes[i];
-    const data = ruleData[proc.field];
+  const register = <K extends keyof RuleData>(field: K, fn: (data: NonNullable<RuleData[K]>) => unknown): void => {
+    const data = ruleData[field];
     if (data) {
-      proc.register(data);
+      fn(data);
     }
-  }
+  };
+
+  register("letters", registerLetters);
+  register("noun", registerNoun);
+  register("phrase", registerPhrase);
+  register("pronoun", registerPronoun);
+  register("spelling", registerSpelling);
+  register("trailing", registerTrailing);
+  register("verb", registerVerb);
+  register("ja", registerJa);
 };
 
 let loadBody = readAndLoadRuleFiles;

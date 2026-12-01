@@ -9,11 +9,11 @@ let elementsFromPoint: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   elementsFromPoint = vi.fn(() => []);
-  (document as any).elementsFromPoint = elementsFromPoint;
+  (document as { elementsFromPoint?: unknown }).elementsFromPoint = elementsFromPoint;
 });
 
 afterEach(() => {
-  (document as any).elementsFromPoint = undefined;
+  (document as { elementsFromPoint?: unknown }).elementsFromPoint = undefined;
   document.body.innerHTML = "";
 });
 

@@ -24,12 +24,12 @@ beforeEach(() => {
 
   chrome = new Chrome();
   Object.assign(chrome.storage.local.data, { dog: "犬", cat: "猫" });
-  global.chrome = chrome as any;
+  global.chrome = chrome as unknown as typeof globalThis.chrome;
 
   vi.spyOn(rule, "load").mockResolvedValue(undefined);
   vi.spyOn(config, "savePosition").mockResolvedValue(undefined);
-  (document as any).caretRangeFromPoint = vi.fn(() => null);
-  (document as any).elementsFromPoint = vi.fn(() => []);
+  (document as { caretRangeFromPoint?: unknown }).caretRangeFromPoint = vi.fn(() => null);
+  (document as { elementsFromPoint?: unknown }).elementsFromPoint = vi.fn(() => []);
 
   dialog = dom.create(
     `<div style="position:fixed;left:500px;top:100px;width:200px;height:200px;">
@@ -42,8 +42,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  (document as any).caretRangeFromPoint = undefined;
-  (document as any).elementsFromPoint = undefined;
+  (document as { caretRangeFromPoint?: unknown }).caretRangeFromPoint = undefined;
+  (document as { elementsFromPoint?: unknown }).elementsFromPoint = undefined;
   vi.restoreAllMocks();
 });
 
@@ -58,7 +58,10 @@ const hover = (word: string) => {
   const elem = document.createElement("p");
   elem.textContent = word;
   document.body.appendChild(elem);
-  (document as any).caretRangeFromPoint.mockReturnValue({ startContainer: elem.firstChild, startOffset: 0 });
+  vi.mocked(document.caretRangeFromPoint).mockReturnValue({
+    startContainer: elem.firstChild,
+    startOffset: 0,
+  } as unknown as Range);
   fire(elem, "mousemove", { clientX: 0, clientY: 0, x: 0, y: 0 });
 };
 
@@ -67,7 +70,7 @@ const sendMessage = (message: object) => chrome.runtime.onMessage.dispatch({ mes
 const lastContent = () => doUpdateContent.mock.lastCall?.[0].textContent;
 
 const selectText = (text: string) => {
-  vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => text } as any);
+  vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => text } as Selection);
 };
 
 describe("mouse events", () => {

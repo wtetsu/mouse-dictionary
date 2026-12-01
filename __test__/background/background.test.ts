@@ -7,7 +7,7 @@ beforeEach(() => {
   vi.resetModules();
   chrome = new Chrome();
   chrome.tabs.query.mockResolvedValue([{ id: 1 }, { id: 2 }]);
-  global.chrome = chrome as any;
+  global.chrome = chrome as unknown as typeof globalThis.chrome;
 });
 
 afterEach(() => {

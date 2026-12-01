@@ -5,7 +5,7 @@
  */
 
 import { produce } from "immer";
-import { useEffect, useReducer } from "react";
+import { useCallback, useEffect, useReducer } from "react";
 import { Button, DataUsage, EditableSpan, ExternalLink, Launch, Overlay, Panel, Toggle } from "../component/atom";
 import {
   AdvancedSettings,
@@ -79,10 +79,20 @@ export const Main: React.FC = () => {
 
   const { updatePreview, setPreviewVisible } = usePreview();
 
+  const updateState = useCallback(
+    (
+      statePatch: Partial<MainState> | undefined,
+      settingsPatch: Partial<MouseDictionarySettings> | undefined = undefined,
+    ): void => {
+      dispatch({ type: "patch", statePatch, settingsPatch });
+    },
+    [],
+  );
+
   useEffect(() => {
     const init = async () => {
       const settings = data.preProcessSettings(await config.loadRawSettings());
-      updatePreview(settings, state.previewText, true);
+      updatePreview(settings, initialState.previewText, true);
       updateState({ settings });
 
       const isLoaded = await config.isDataReady();
@@ -94,24 +104,17 @@ export const Main: React.FC = () => {
       updateState({ initialized: true });
     };
     init();
-  }, []);
+  }, [updatePreview, updateState]);
   useEffect(() => {
     if (!state.initialized) return;
     updatePreview(state.settings, state.previewText, true);
-  }, [state.settings, state.previewText]);
+  }, [state.initialized, state.settings, state.previewText, updatePreview]);
 
   useEffect(() => {
     if (!state.initialized) return;
     const visible = state.panelLevel >= 1 && state.panelLevel <= 2;
     setPreviewVisible(visible);
-  }, [state.panelLevel]);
-
-  const updateState = (
-    statePatch: Record<string, any> | undefined,
-    settingsPatch: Partial<MouseDictionarySettings> | undefined = undefined,
-  ): void => {
-    dispatch({ type: "patch", statePatch, settingsPatch });
-  };
+  }, [state.initialized, state.panelLevel, setPreviewVisible]);
 
   const doFactoryReset = (): void => {
     dispatch({
@@ -193,7 +196,7 @@ export const Main: React.FC = () => {
             }}
           />
           <BasicSettings
-            onUpdate={(statePatch, settingsPatch) => updateState(statePatch, settingsPatch)}
+            onUpdate={(settingsPatch) => updateState(undefined, settingsPatch)}
             busy={state.busy}
             settings={state.settings}
           >
@@ -225,7 +228,7 @@ export const Main: React.FC = () => {
           />
 
           <AdvancedSettings
-            onUpdate={(statePatch, settingsPatch) => updateState(statePatch, settingsPatch)}
+            onUpdate={(settingsPatch) => updateState(undefined, settingsPatch)}
             settings={state.settings}
           />
         </Panel>

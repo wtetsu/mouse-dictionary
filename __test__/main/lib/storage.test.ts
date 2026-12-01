@@ -3,7 +3,7 @@ import storage from "../../../src/main/lib/storage";
 import Chrome from "../chrome";
 
 beforeEach(() => {
-  global.chrome = new Chrome() as any;
+  global.chrome = new Chrome() as unknown as typeof globalThis.chrome;
 });
 
 afterEach(() => {});

@@ -10,12 +10,13 @@
  * https://github.com/component/debounce/blob/master/index.js
  */
 
-type GeneralFunction = (...args: any[]) => void;
-
-export const debounce = (functionBody: GeneralFunction, wait: number): GeneralFunction => {
+export const debounce = <A extends unknown[]>(
+  functionBody: (...args: A) => void,
+  wait: number,
+): ((...args: A) => void) => {
   let _timestamp: number;
   let _id: number | undefined;
-  let _args: any[];
+  let _args: A;
 
   const later = () => {
     const elapsed = Date.now() - _timestamp;
@@ -28,7 +29,7 @@ export const debounce = (functionBody: GeneralFunction, wait: number): GeneralFu
     }
   };
 
-  const debounced = (...args: any[]) => {
+  const debounced = (...args: A) => {
     _timestamp = Date.now();
     _args = args;
     if (_id === undefined) {

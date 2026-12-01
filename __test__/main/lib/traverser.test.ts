@@ -13,14 +13,14 @@ beforeAll(() => {
 
 beforeEach(() => {
   caretRangeFromPoint = vi.fn();
-  (document as any).caretRangeFromPoint = caretRangeFromPoint;
+  (document as { caretRangeFromPoint?: unknown }).caretRangeFromPoint = caretRangeFromPoint;
   // Behave as an environment without Intl.Segmenter unless a test sets it up
-  (Intl as any).Segmenter = undefined;
+  (Intl as { Segmenter?: unknown }).Segmenter = undefined;
 });
 
 afterEach(() => {
-  (document as any).caretRangeFromPoint = undefined;
-  (Intl as any).Segmenter = OriginalSegmenter;
+  (document as { caretRangeFromPoint?: unknown }).caretRangeFromPoint = undefined;
+  (Intl as { Segmenter?: unknown }).Segmenter = OriginalSegmenter;
   document.body.innerHTML = "";
   vi.restoreAllMocks();
 });
@@ -97,7 +97,7 @@ describe("Japanese text", () => {
 
   test("should move the start position to the beginning of the word", () => {
     // Fake Intl.Segmenter: "日本語" / "の" / "テキスト" / "です"
-    (Intl as any).Segmenter = class {
+    (Intl as { Segmenter?: unknown }).Segmenter = class {
       segment() {
         const starts = [0, 3, 4, 8];
         return { containing: (index: number) => ({ index: starts.findLast((s) => s <= index) }) };
@@ -115,7 +115,7 @@ describe("Japanese text", () => {
   });
 
   test("should move the start position with the real Intl.Segmenter", () => {
-    (Intl as any).Segmenter = OriginalSegmenter;
+    (Intl as { Segmenter?: unknown }).Segmenter = OriginalSegmenter;
     const elem = attach("<div>これはテキストです</div>");
 
     const traverse = traverser.build(rule.doLetters, 8);

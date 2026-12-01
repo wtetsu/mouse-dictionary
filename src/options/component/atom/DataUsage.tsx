@@ -4,7 +4,7 @@
  * Licensed under MIT
  */
 
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
 import { config, storage } from "../../extern";
 import { res } from "../../logic";
 
@@ -14,11 +14,14 @@ type Props = {
 };
 
 export const DataUsage: React.FC<Props> = (props) => {
+  // The parent passes a new onUpdate on every render; it must not re-run the effect
+  const onUpdate = useEffectEvent(props.onUpdate);
+
   useEffect(() => {
     const updateSize = async () => {
       if (props.byteSize === undefined) {
         const newSize = (await config.getBytesInUse()) ?? -1;
-        props.onUpdate(newSize);
+        onUpdate(newSize);
       }
       if (props.byteSize === -1) {
         const pSize = storage.local.getBytesInUse();
@@ -26,7 +29,7 @@ export const DataUsage: React.FC<Props> = (props) => {
         await Promise.all([pSize, wait(500)]);
         const newSize = (await pSize) ?? 0;
         config.setBytesInUse(newSize);
-        props.onUpdate(newSize);
+        onUpdate(newSize);
       }
     };
     updateSize();

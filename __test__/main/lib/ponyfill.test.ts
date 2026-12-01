@@ -23,7 +23,7 @@ describe("chrome", () => {
   });
 
   test("getComputedCssText should return cssText", () => {
-    vi.spyOn(window, "getComputedStyle").mockReturnValue({ cssText: "color: red;" } as any);
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({ cssText: "color: red;" } as CSSStyleDeclaration);
     expect(chrome.getComputedCssText(document.createElement("div"))).toEqual("color: red;");
   });
 });
@@ -47,7 +47,7 @@ describe("firefox", () => {
       12: "fontSize",
       color: "red",
       fontSize: "12px",
-    } as any);
+    } as unknown as CSSStyleDeclaration);
     expect(firefox.getComputedCssText(document.createElement("div"))).toEqual("color:red;fontSize:12px");
   });
 });

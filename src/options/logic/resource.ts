@@ -26,7 +26,7 @@ export const getLang = (): string => {
   return _lang;
 };
 
-export const get = (key: TextResourceKeys, params?: Record<string, any>): string => {
+export const get = (key: TextResourceKeys, params?: Record<string, unknown>): string => {
   const resourceText = resources[getLang()]?.[key];
   if (!resourceText) {
     return key;

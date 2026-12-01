@@ -27,12 +27,12 @@ window.onerror = (msg) => {
 const App = () => {
   const [mode, setMode] = useState<"loading" | "options" | "pdf">("loading");
 
-  const showPdfViewer = (id: string) => {
-    setMode("pdf");
-    location.href = `pdf/web/viewer.html?id=${id}`;
-  };
-
   useEffect(() => {
+    const showPdfViewer = (id: string) => {
+      setMode("pdf");
+      location.href = `pdf/web/viewer.html?id=${id}`;
+    };
+
     // Resolves to undefined when the background does not respond
     const shiftPdfId = (): Promise<string | undefined> =>
       ext()

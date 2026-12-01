@@ -212,7 +212,7 @@ describe("PDF", () => {
       await launch();
       expect(confirmMock).toHaveBeenCalled();
     } finally {
-      delete (document as any).contentType;
+      delete (document as { contentType?: string }).contentType;
     }
   });
 

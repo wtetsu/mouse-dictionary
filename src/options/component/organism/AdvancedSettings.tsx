@@ -35,7 +35,7 @@ export const AdvancedSettings: React.FC<AdvancedSettingsProps> = (props) => {
   };
 
   const update = (patch: Partial<MouseDictionaryAdvancedSettings>) => {
-    props.onUpdate(undefined, data.sanitizeNumbers(patch));
+    props.onUpdate(data.sanitizeNumbers(patch));
   };
 
   return (

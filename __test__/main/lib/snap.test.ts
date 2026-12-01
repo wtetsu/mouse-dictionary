@@ -7,7 +7,7 @@ const fakeElement = (tagName: string, rect: { left: number; top: number; width: 
 });
 
 afterEach(() => {
-  (document as any).elementsFromPoint = undefined;
+  (document as { elementsFromPoint?: unknown }).elementsFromPoint = undefined;
   document.body.innerHTML = "";
 });
 
@@ -53,7 +53,7 @@ describe("update and getRange", () => {
       fakeElement("DIV", { left: 0, top: 0, width: 1000, height: 700 }), // too large
       fakeElement("DIV", eligible),
     ]);
-    (document as any).elementsFromPoint = elementsFromPoint;
+    (document as { elementsFromPoint?: unknown }).elementsFromPoint = elementsFromPoint;
 
     const s = snap.build();
     s.update(30, 40, { left: 100, top: 100, width: 100, height: 100 }, 100);
@@ -62,7 +62,7 @@ describe("update and getRange", () => {
   });
 
   test("should clamp element size to the window", () => {
-    (document as any).elementsFromPoint = () => [
+    (document as { elementsFromPoint?: unknown }).elementsFromPoint = () => [
       fakeElement("DIV", { left: 0, top: 0, width: 1, height: 1 }),
       fakeElement("DIV", { left: 0, top: 0, width: 5000, height: 150 }),
     ];
@@ -74,7 +74,7 @@ describe("update and getRange", () => {
   test("should keep the last range when no eligible element is found", () => {
     const s = snap.build();
     s.update(0, 0, { left: -10, top: 0, width: 300, height: 300 }, 300);
-    (document as any).elementsFromPoint = () => [];
+    (document as { elementsFromPoint?: unknown }).elementsFromPoint = () => [];
     s.update(0, 0, { left: 100, top: 100, width: 100, height: 100 }, 100);
     expect(s.getRange().width).toEqual(300);
   });
@@ -111,7 +111,7 @@ describe("activate and deactivate", () => {
     s.activate();
     const snapElement = document.body.children[0];
     const eligible = { left: 10, top: 20, width: 400, height: 400 };
-    (document as any).elementsFromPoint = () => [
+    (document as { elementsFromPoint?: unknown }).elementsFromPoint = () => [
       fakeElement("DIV", eligible),
       snapElement,
       fakeElement("DIV", eligible),

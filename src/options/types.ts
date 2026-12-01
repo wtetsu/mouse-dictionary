@@ -15,10 +15,7 @@ export type {
   Replace,
 } from "../main/types";
 
-export type UpdateEventHandler = (
-  statePatch: Record<string, any> | undefined,
-  settingsPatch: Partial<MouseDictionarySettings> | undefined,
-) => void;
+export type UpdateEventHandler = (settingsPatch: Partial<MouseDictionarySettings> | undefined) => void;
 
 type EnvForMain = {
   enableWindowStatusSave: boolean;

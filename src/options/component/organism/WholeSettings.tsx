@@ -55,15 +55,16 @@ const WARNING_TEXT_STYLE: React.CSSProperties = {
  * The JSON is incomplete while being typed, so a parse failure just means "nothing to report yet".
  */
 const findWarnings = (json: string): string[] => {
-  let parsed: any;
+  let value: unknown;
   try {
-    parsed = JSON.parse(json);
+    value = JSON.parse(json);
   } catch {
     return [];
   }
-  if (!parsed || typeof parsed !== "object") {
+  if (!value || typeof value !== "object") {
     return [];
   }
+  const parsed = value as Record<string, unknown>;
 
   const warnings: string[] = [];
   const inspect = (field: string, value: unknown) => {
@@ -79,9 +80,10 @@ const findWarnings = (json: string): string[] => {
   for (const field of HTML_FIELDS) {
     inspect(field, parsed[field]);
   }
-  if (Array.isArray(parsed.replaceRules)) {
-    for (let i = 0; i < parsed.replaceRules.length; i++) {
-      inspect(`replaceRules[${i}].replace`, parsed.replaceRules[i]?.replace);
+  const replaceRules = parsed.replaceRules;
+  if (Array.isArray(replaceRules)) {
+    for (let i = 0; i < replaceRules.length; i++) {
+      inspect(`replaceRules[${i}].replace`, replaceRules[i]?.replace);
     }
   }
   return warnings;

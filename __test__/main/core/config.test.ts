@@ -4,7 +4,7 @@ import env from "../../../src/main/env";
 import Chrome from "../chrome";
 
 beforeEach(() => {
-  global.chrome = new Chrome() as any;
+  global.chrome = new Chrome() as unknown as typeof globalThis.chrome;
 });
 
 afterEach(() => {
@@ -55,7 +55,7 @@ test("parseSettings should handle initialPosition and window status save", async
 });
 
 test("savePosition should save and load position correctly", async () => {
-  global.chrome = chrome as any;
+  global.chrome = chrome;
 
   expect((await config.loadAll()).position).toEqual({});
 

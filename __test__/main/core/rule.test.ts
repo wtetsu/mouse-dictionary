@@ -14,7 +14,9 @@ let fetchMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   vi.resetModules();
-  global.chrome = { runtime: { getURL: (path: string) => `chrome-extension://test/${path}` } } as any;
+  global.chrome = {
+    runtime: { getURL: (path: string) => `chrome-extension://test/${path}` },
+  } as unknown as typeof globalThis.chrome;
   fetchMock = vi.fn(async () => ({ json: async () => RULE_DATA }));
   vi.stubGlobal("fetch", fetchMock);
 });

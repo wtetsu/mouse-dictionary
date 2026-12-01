@@ -46,7 +46,7 @@ export const BasicSettings: React.FC<Props> = (props) => {
   }
 
   const update = (patch: Partial<MouseDictionaryBasicSettings>) => {
-    props.onUpdate(undefined, data.sanitizeNumbers(patch));
+    props.onUpdate(data.sanitizeNumbers(patch));
   };
 
   return (

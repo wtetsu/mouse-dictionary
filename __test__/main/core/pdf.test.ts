@@ -8,7 +8,7 @@ let chrome: Chrome;
 beforeEach(() => {
   vi.useFakeTimers();
   chrome = new Chrome();
-  global.chrome = chrome as any;
+  global.chrome = chrome as unknown as typeof globalThis.chrome;
 });
 
 afterEach(() => {

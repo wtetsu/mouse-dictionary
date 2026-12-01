@@ -5,9 +5,7 @@
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
   "linter": {
     "rules": {
-      "a11y": "off",
-      "suspicious": { "noExplicitAny": "off" },
-      "correctness": { "useExhaustiveDependencies": "off" }
+      "a11y": "off"
     }
   }
 }

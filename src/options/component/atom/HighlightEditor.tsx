@@ -11,7 +11,7 @@ type Props = {
   mode: string;
   theme: string;
   style: React.CSSProperties;
-  onChange?: (value: string, event?: any) => void;
+  onChange?: (value: string, event?: unknown) => void;
   warning?: string;
 };
 

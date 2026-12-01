@@ -22,7 +22,7 @@ beforeAll(() => {
 beforeEach(() => {
   const chrome = new Chrome();
   Object.assign(chrome.storage.local.data, DICTIONARY);
-  global.chrome = chrome as any;
+  global.chrome = chrome as unknown as typeof globalThis.chrome;
   doUpdateContent = vi.fn();
 });
 
@@ -34,7 +34,7 @@ afterEach(() => {
 const createLookuper = (doBuildEntry = entryDefault()) => new Lookuper(defaultSettings, doBuildEntry, doUpdateContent);
 
 const selectText = (text: string) => {
-  vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => text } as any);
+  vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => text } as Selection);
 };
 
 const updatedText = () => doUpdateContent.mock.lastCall[0].textContent;
@@ -162,7 +162,9 @@ describe("concurrent lookups", () => {
     const pending: (() => void)[] = [];
     const spy = vi
       .spyOn(local, "get")
-      .mockImplementation((keys: any) => new Promise((resolve) => pending.push(() => resolve(orgGet(keys)))));
+      .mockImplementation(
+        (keys: Parameters<typeof orgGet>[0]) => new Promise((resolve) => pending.push(() => resolve(orgGet(keys)))),
+      );
     const release = async (index: number) => {
       pending[index]();
       await new Promise((r) => setTimeout(r, 0));

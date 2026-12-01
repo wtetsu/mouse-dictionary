@@ -122,7 +122,7 @@ export const registerDefaultDict = async (fnProgress: ProgressCallback): Promise
   return wordCount;
 };
 
-const loadJsonFile = async (fname: string): Promise<Record<string, any>> => {
+const loadJsonFile = async (fname: string): Promise<Record<string, unknown>> => {
   const url = chrome.runtime.getURL(fname);
   const response = await fetch(url);
   return response.json();

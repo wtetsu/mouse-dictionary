@@ -148,8 +148,8 @@ test("traverse with leading hyphen", () => {
 });
 
 test("VirtualStyle set and apply", () => {
-  const element: Record<string, any> = {};
-  const vStyle = new dom.VirtualStyle(element);
+  const element: { style?: object } = {};
+  const vStyle = new dom.VirtualStyle(element as unknown as HTMLElement);
 
   element.style = {};
   expect(element.style).toEqual({});
